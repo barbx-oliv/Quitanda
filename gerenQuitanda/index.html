@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quitanda MVC</title>
+    <link rel="stylesheet" href="CSS/style.css">
+</head>
+<body>
+
+    <h1 class="textPrincipal">CONTROLE DE QUITANDA</h1>
+
+    <div class="main-container">
+        <div class="AppCard">
+            <div class="header-actions">
+                <button id="btnAbrirModalAdd" class="btn-principal">Adicionar Produto</button>
+                <button id="btnAbrirModalVenda" class="btn-venda">Vender Produtos</button>
+            </div>
+
+            <div id="mensagem" class="alerta-feedback"></div>
+
+            <div id="listaProdutos" class="espaco-lista">
+                </div>
+        </div>
+
+        <div class="historico-container">
+            <h2>Histórico de Movimentação</h2>
+            <ul id="listaMovimentacao"></ul>
+        </div>
+    </div>
+
+    <div id="modalAddProduto" class="modal-hidden">
+        <div class="modal-conteudo">
+            <h2>Cadastrar Produto</h2>
+            <input type="text" id="inputTitulo" placeholder="Nome do produto (ex: Maçã)">
+            <input type="number" id="inputPreco" placeholder="Preço Unitário (R$)">
+            <input type="number" id="inputQuanti" placeholder="Quantidade em Estoque">
+            
+            <div class="campo-prioridade">
+                <label for="inputCategoria">Categoria:</label>
+                <select id="inputCategoria">
+                    <option value="Hortifruti">Hortifruti</option>
+                    <option value="Padaria">Padaria</option>
+                    <option value="Doces">Doces</option>
+                    <option value="Bebidas">Bebidas</option>
+                    <option value="Outros">Outros</option>
+                </select>
+            </div>
+
+            <div class="modal-botoes">
+                <button id="btnSalvarProduto" class="btn-salvar">Salvar no Estoque</button>
+                <button id="btnFecharModalAdd" class="btn-cancelar">Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="modalVendaProduto" class="modal-hidden">
+        <div class="modal-conteudo">
+            <h2>Realizar Venda</h2>
+            
+            <div class="campo-prioridade">
+                <label for="selectVendaProduto">Escolha o Produto:</label>
+                <select id="selectVendaProduto"></select>
+            </div>
+
+            <input type="number" id="inputVendaQuanti" placeholder="Quantidade para vender">
+            
+            <div class="total-venda">
+                <h3 id="spanVendaTotal">Total: R$ 0,00</h3>
+            </div>
+
+            <div class="modal-botoes">
+                <button id="btnConfirmarVenda" class="btn-salvar">Confirmar Venda</button>
+                <button id="btnFecharModalVenda" class="btn-cancelar">Sair</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="JS/app.js"></script>
+</body>
+</html>
