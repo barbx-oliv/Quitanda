@@ -20,7 +20,6 @@ export class QuitandaController {
       this.view.fecharModalVenda(),
     );
 
-    // Ações
     this.view.btnSalvarProduto.addEventListener("click", () =>
       this.addProduto(),
     );
@@ -28,7 +27,6 @@ export class QuitandaController {
       this.realizarVenda(),
     );
 
-    // Cálculos dinâmicos
     this.view.selectVendaProduto.addEventListener("change", () =>
       this.calcularTotalVenda(),
     );
@@ -45,8 +43,16 @@ export class QuitandaController {
     const quantidade = this.view.getQuantiValue();
     const categoria = this.view.getCategoriaValue();
 
-    if (!titulo || preco <= 0 || quantidade <= 0) {
-      this.view.showMensagem("Dados inválidos!");
+    if (!titulo) {
+      this.view.showMensagemModal("Preencha o nome do produto!");
+      return;
+    }
+    if (!preco || parseFloat(preco) <= 0) {
+      this.view.showMensagemModal("Informe um preço válido!");
+      return;
+    }
+    if (!quantidade || parseInt(quantidade) <= 0) {
+      this.view.showMensagemModal("Informe uma quantidade válida!");
       return;
     }
 
@@ -55,6 +61,8 @@ export class QuitandaController {
 
     this.view.fecharModalAdd();
     this.updateView();
+
+    this.view.showMensagem(`${titulo} adicionado com sucesso!`);
   }
 
   prepararModalVenda() {
@@ -79,24 +87,36 @@ export class QuitandaController {
     const qtd = this.view.getVendaQuantiValue();
     const produto = this.produtoModel.getProdutos().find((p) => p.id === id);
 
+    if (!produto || isNaN(qtd) || qtd <= 0) {
+      this.view.showMensagem("Selecione um produto e uma quantidade válida!");
+      return;
+    }
+
     if (this.produtoModel.venderProduto(id, qtd)) {
       this.movimentacaoModel.adicionarRegistro(produto.titulo, "Venda", qtd);
       this.view.fecharModalVenda();
       this.updateView();
-      this.view.showMensagem("Venda realizada!");
+      this.view.showMensagem(`Venda concluída com sucesso!`);
     } else {
       this.view.showMensagem("Estoque insuficiente!");
     }
   }
 
   updateView() {
-    // Atualiza a lista de produtos
     this.view.renderProduto(this.produtoModel.getProdutos(), (id) => {
+      const produto = this.produtoModel.getProdutos().find((p) => p.id === id);
+      if (produto) {
+        this.movimentacaoModel.adicionarRegistro(
+          produto.titulo,
+          "Remoção",
+          produto.quantidade,
+        );
+      }
       this.produtoModel.removerProduto(id);
       this.updateView();
     });
 
-    // ATUALIZAÇÃO: Busca o histórico e manda a View renderizar
+    // Atualiza histórico de movimentação
     const historico = this.movimentacaoModel.getMovimentacao();
     this.view.renderMov(historico);
   }

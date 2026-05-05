@@ -14,12 +14,16 @@ export class QuitandaView {
     this.btnSalvarProduto = document.getElementById("btnSalvarProduto");
     this.btnFecharModalAdd = document.getElementById("btnFecharModalAdd");
 
+    this.mensagemModal = document.getElementById("mensagemModal");
+
     this.modalVenda = document.getElementById("modalVendaProduto");
     this.selectVendaProduto = document.getElementById("selectVendaProduto");
     this.inputVendaQuanti = document.getElementById("inputVendaQuanti");
     this.spanVendaTotal = document.getElementById("spanVendaTotal");
     this.btnConfirmarVenda = document.getElementById("btnConfirmarVenda");
     this.btnFecharModalVenda = document.getElementById("btnFecharModalVenda");
+
+    this.listaMovimentacao = document.getElementById("listaMovimentacao");
   }
 
   getTituloValue() {
@@ -45,14 +49,34 @@ export class QuitandaView {
     this.listaProdutos.innerHTML = "";
     produtos.forEach((produto) => {
       const li = document.createElement("li");
-      li.className = "produto-item"; // Adicionado para CSS
+      li.className = "produto-item";
       li.innerHTML = `
-                <span><strong>${produto.titulo}</strong> (${produto.categoria})</span>
-                <span>Preço: R$ ${produto.preco.toFixed(2)} | Qtd: ${produto.quantidade}</span>
-                <button class="remover-btn">Remover</button>
-            `;
+        <span><strong>${produto.titulo}</strong> (${produto.categoria})</span>
+        <span>Preço: R$ ${produto.preco.toFixed(2)} | Qtd: ${produto.quantidade}</span>
+        <button class="remover-btn">Remover</button>
+      `;
       li.querySelector(".remover-btn").onclick = () => onRemover(produto.id);
       this.listaProdutos.appendChild(li);
+    });
+  }
+
+  renderMov(movimentacoes) {
+    this.listaMovimentacao.innerHTML = "";
+    movimentacoes.forEach((mov) => {
+      const li = document.createElement("li");
+      li.style.cssText =
+        "padding: 8px 0; border-bottom: 1px solid #eee; font-size: 0.95rem;";
+
+      // Ícone visual por tipo de movimentação
+      const icones = {
+        Entrada: "🟢",
+        Venda: "🔴",
+        Remoção: "⚫",
+      };
+      const icone = icones[mov.tipo] || "⚪";
+
+      li.textContent = `${icone} [${mov.data}] ${mov.tipo}: ${mov.produto} (Qtd: ${mov.quantidade})`;
+      this.listaMovimentacao.appendChild(li);
     });
   }
 
@@ -82,6 +106,7 @@ export class QuitandaView {
     this.modalAdd.style.display = "none";
     document.body.classList.remove("modal-open");
     this.clearInputs();
+    this.mensagemModal.textContent = "";
   }
 
   abrirModalVenda() {
@@ -93,6 +118,8 @@ export class QuitandaView {
   fecharModalVenda() {
     this.modalVenda.style.display = "none";
     document.body.classList.remove("modal-open");
+    this.inputVendaQuanti.value = "";
+    this.selectVendaProduto.value = "";
   }
 
   clearInputs() {
@@ -103,6 +130,11 @@ export class QuitandaView {
 
   showMensagem(texto) {
     this.mensagem.textContent = texto;
-    setTimeout(() => (this.mensagem.textContent = ""), 3000); // Limpa após 3s
+    setTimeout(() => (this.mensagem.textContent = ""), 3000);
+  }
+
+  showMensagemModal(texto) {
+    this.mensagemModal.textContent = texto;
+    setTimeout(() => (this.mensagemModal.textContent = ""), 3000);
   }
 }

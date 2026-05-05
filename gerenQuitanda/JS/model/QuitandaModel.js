@@ -8,8 +8,8 @@ export class ProdutoModel {
     const newProduto = {
       id: this.currentId++,
       titulo: titulo,
-      preco: parseFloat(preco), // Correção: garante que seja número
-      quantidade: parseInt(quantidade), // Correção: garante que seja número
+      preco: parseFloat(preco),
+      quantidade: parseInt(quantidade),
       categoria: categoria,
     };
     this.produtos.push(newProduto);
@@ -28,16 +28,23 @@ export class ProdutoModel {
     return this.produtos;
   }
 
-    removerProduto(id) { this.produtos = this.produtos.filter(p => p.id !== id); }
+  removerProduto(id) {
+    this.produtos = this.produtos.filter((p) => p.id !== id);
+  }
 }
 
 export class MovimentacaoModel {
   constructor() {
     this.movimentacao = [];
   }
+
   adicionarRegistro(produto, tipo, quantidade) {
+    const agora = new Date();
+    const hora = agora.getHours().toString().padStart(2, "0");
+    const minuto = agora.getMinutes().toString().padStart(2, "0");
+
     this.movimentacao.push({
-      data: new Date().toLocaleTimeString(),
+      data: `${hora}:${minuto}`,
       produto,
       tipo,
       quantidade,
